@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Check RO",
+    "slug": "check-ro-mobile-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "package": "com.checkro.productinspection",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "com.checkro.productinspection",
+      "supportsTablet": true
+    }
+  }
+}
