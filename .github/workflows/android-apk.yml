@@ -29,7 +29,7 @@ jobs:
         with:
           packages: ''
       - name: Install Android SDK 37 packages
-        run: sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Generate native Android project
