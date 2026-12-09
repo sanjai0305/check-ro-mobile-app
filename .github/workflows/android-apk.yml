@@ -41,8 +41,17 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon
       - name: Verify embedded JavaScript bundle
         run: |
-          test -f android/app/build/generated/assets/createBundleReleaseJsAndAssets/index.android.bundle
-          test -s android/app/build/outputs/apk/release/app-release.apk
+          set -euo pipefail
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          BUNDLE="android/app/build/generated/assets/react/release/index.android.bundle"
+
+          test -s "$BUNDLE"
+          test -s "$APK"
+
+          unzip -p "$APK" assets/index.android.bundle > /tmp/check-ro-index.android.bundle
+          test -s /tmp/check-ro-index.android.bundle
+
+          echo "Verified JavaScript bundle in generated output and inside APK."
       - name: Upload installable release APK
         uses: actions/upload-artifact@v4
         with:
